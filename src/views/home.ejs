@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/home.style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Home Page</title>
+  </head>
+  <body class="bg-black text-white d-flex flex-row justify-content-around align-items-center">
+    <div id="container" class="vh-100">
+
+      <div class="row">
+        
+        <div id="leftContainer" class="col md-6 d-flex justify-content-center align-items-center">
+            <i class="fa-brands fa-x-twitter x-logo"></i>
+        </div>
+        
+        <div class="col md-6 d-flex justify-content-center align-items-center">
+          
+          <div id="rightContainer" class="vh-100 d-flex flex-column row-gap-4 justify-content-center">
+            <h1 class="display-2 fw-bold">Happening now</h1>
+            <h3 class="">Join today.</h3>
+            <a href="/api/user/register" class="btn btn-primary w-50 fs-5 rounded-pill">Create account</a>
+            <span class="text-secondary">
+              By signing up, you have agree to the <u>Terms of Service</u> and <u>Privacy Policy,</u><br>
+              including <u>Cookies Use.</u>
+            </span>
+            <hr>
+            <h3>Already have an account?</h3>
+            <a href="/api/user/login" class="btn btn-dark w-50 fs-5 border-primary rounded-pill">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

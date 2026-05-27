@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/home.style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Child Tweet</title>
+</head>
+<body>
+    <div id="tweet_container" class="container-fluid d-flex justify-content-center align-items-center flex-column">
+        <div class="parentTweet card col col-md-6">
+            <div class="card-body bg-black"  name="parentTweet" id="<%= parentTweet.tweet_id %>" data-id="<%= parentTweet.user_id %>">
+                <div id="top" class="d-flex justify-content-start gap-2">
+                    <div>
+                        <p><%= parentTweet.full_name %></p>
+                    </div>
+                    <div>
+                        <p class="text-secondary"><%= parentTweet.username %></p>
+                    </div>
+                    <div>
+                        <p class="text-secondary"><%= locals.formatTimeAgo(parentTweet.created_at, parentTweet.timezone) %></p>
+                    </div>
+                </div>
+                <div id="tweetContent" class="mb-2">
+                    <span class="ms-2"><%= parentTweet.content %></span>
+                </div>
+                <div id="tweetImage">
+                    <img src="/<%= parentTweet.tweet_image_path %>" class="h-50 w-100 rounded-4" alt="">
+                </div>   
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-start gap-3">
+                    <div class="mt-2 ms-2 d-flex">
+                        <p name="commentBtns" data-id="<%= parentTweet.tweet_id %>" id="<%= parentTweet.user_id %>"><i class="fa-regular fa-comment"></i><p>    
+                        <p><%= parentTweet.comment_counts %></p>
+                    </div>
+                    <div class="mt-2 ms-2 d-flex">
+                        <p name="retweetBtns" data-id="<%= parentTweet.tweet_id %>" data-isRetweeted="<%= parentTweet.is_retweeted == 0 ? 0 : 1 %>">
+                            <% if(parentTweet.is_retweeted){ %>
+                                <i class="fa-solid fa-retweet" style="color: rgb(56, 153, 43);"></i>
+                            <% }else{ %>
+                                <i class="fa-solid fa-retweet"></i>
+                            <% } %>
+                        </p>
+                        <p><%= parentTweet.retweet_counts %></p>
+                    </div>  
+                    <div class="mt-2 ms-2 d-flex">
+                        <p name="likeBtns" data-id="<%= parentTweet.tweet_id %>" data-isLiked="<%= parentTweet.is_liked == 0 ? 0 : 1 %>">
+                            <% if(parentTweet.is_liked){ %>
+                                <i class="fa-solid fa-heart" style="color: rgb(176, 20, 20);"></i>
+                            <% }else{ %>
+                                <i class="fa-regular fa-heart"></i>
+                            <% } %> 
+                        </p>
+                        <p><%= parentTweet.likes_count %></p>
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <% if(childTweets && childTweets.length > 0){ %>
+            <% childTweets.forEach((child) => { %>
+                    <div class="parentTweet card col col-md-6">
+                        <div class="card-body bg-black"  name="parentTweet" id="<%= child.tweetId %>" data-id="<%= child.userId %>">
+                            <div id="top" class="d-flex justify-content-start gap-2">
+                                <div>
+                                    <p><%= child.fullName %></p>
+                                </div>
+                                <div>
+                                    <p class="text-secondary"><%= child.username %></p>
+                                </div>
+                                <div>
+                                    <p class="text-secondary"><%= locals.formatTimeAgo(child.createdAt, child.timezone) %></p>
+                                </div>
+                            </div>
+                            <div id="tweetContent" class="mb-2">
+                                <span class="ms-2"><%= child.content %></span>
+                            </div>
+                            <div id="tweetImage">
+                                <img src="/<%= child.tweetImgPath %>" style="height: 40vh;" class="h-50 w-100 rounded-4" alt="">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-start gap-3">
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p name="commentBtns" data-id="<%= child.tweetId %>" id="<%= child.userId %>"><i class="fa-regular fa-comment"></i><p>    
+                                    <p><%= child.commentCount %></p>
+                                </div>
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p name="retweetBtns" data-id="<%= child.tweetId %>" data-isRetweeted="<%= child.isRetweeted == 0 ? 0 : 1 %>">
+                                        <% if(child.isRetweeted){ %>
+                                            <i class="fa-solid fa-retweet" style="color: rgb(56, 153, 43);"></i>
+                                        <% }else{ %>
+                                            <i class="fa-solid fa-retweet"></i>
+                                        <% } %>
+                                    </p>
+                                    <p><%= child.retweetCount %></p>
+                                </div>  
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p name="likeBtns" data-id="<%= child.tweetId %>" data-isLiked="<%= child.isLiked == 0 ? 0 : 1 %>">
+                                        <% if(child.isLiked){ %>
+                                            <i class="fa-solid fa-heart" style="color: rgb(176, 20, 20);"></i>
+                                        <% }else{ %>
+                                            <i class="fa-regular fa-heart"></i>
+                                        <% } %> 
+                                    </p>
+                                    <p><%= child.likesCount %></p>
+                                </div> 
+                            </div>
+                        </div>   
+                    </div>
+            <% }) %>
+        <% } %>
+    </div>
+    <script src="/js/otherChildTweet.js"></script>
+</body>
+</html>

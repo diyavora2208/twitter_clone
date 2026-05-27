@@ -1,0 +1,12 @@
+.coverPic img{
+    width: 100%;
+    height: 30vh;
+    object-fit: cover;
+}
+
+.profilePic img{
+    width: 20vh;
+    height: 20vh;
+    border-radius: 50%;
+    margin-top: -10vh;
+}

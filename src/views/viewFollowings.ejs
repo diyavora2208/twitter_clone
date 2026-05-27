@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/home.style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Followers</title>
+</head>
+<body class="bg-black">
+    <div id="tweetContainer" class="d-flex flex-column justify-content-center align-items-center">
+        <div class="col col-md-5">
+            <a href="/api/user/profile" class="fs-4 text-white" style="text-decoration: none;">←</a>
+        </div>
+        <% if(followers && followers.length > 0){ %>
+            <% followers.forEach((follower) => { %>
+                <div class="col col-md-5 mb-2">
+                    <div class="userInfo card mb-2" id="${user.user_id}">
+                        <div class="card-body bg-black rounded-2">
+                            <div class="d-flex justify-content-between">
+                                <div class="d-flex gap-2" name="userProfile" id="<%= follower.userId %>">
+                                    <div>
+                                        <img src="/<%= follower.profilePicPath || 'twitter_profile_picture.jpeg'%>" alt="" style="height: 6vh; width: 3vw; border-radius: 50%;">
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <span><%= follower.fullName %></span>
+                                        <span class="text-secondary"><%= follower.username %></span>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-center">
+                                    <div>
+                                        <% if(userId != follower.userId){ %>
+                                            <input type="button" name="followBtn" class="followBtn btn btn-primary w-30" id='<%= follower.userId %>' value='<%= follower.isFollowed ? "unfollow" : "follow" %>'>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+    <script src="/js/otherFollower.js"></script>
+    <script src="/js/viewProfile.js"></script>
+</body>
+</html>

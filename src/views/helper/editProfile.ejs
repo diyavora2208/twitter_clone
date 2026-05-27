@@ -1,0 +1,49 @@
+<!-- modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog" aria-labelledby="editProfileModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-around">
+                    <div>
+                        <button type="button" class="close btn btn-lg" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div>
+                        <h2>Edit Profile</h2>
+                    </div>
+                    <div>
+                        <form action="/api/user/editProfile?_method=PATCH" method="post" enctype="multipart/form-data">
+                        <input type="submit" class="form-control btn btn-light" value="save">
+                    </div>
+            </div>
+            <div class="modal-body">
+                    <div class="mb-5">
+                        <div class="coverPic">
+                            <img src="/<%= formData.coverPicPath %>" alt="coverPic">
+                        </div>
+                        <input type="file" class="form-control bg-black" name="coverPicture" id="coverPicture">
+                    </div>
+                    <div class="mb-3 mt-5">
+                        <div class="profilePic mt-3">
+                            <img src="/<%= formData.profilePicPath %>" alt="profile pic" style="height: 20vh; width: 10vw;">
+                        </div>
+                        <input type="file" class="form-control bg-black" name="profilePicture" id="profilePicture">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control bg-black" placeholder="name" name="name" id="name" value="<%= formData.fullName %>">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control bg-black" placeholder="bio" name="bio" id="bio" value="<%= formData.bio %>">
+                    </div>
+                    <div class="mb-4">
+                        <input type="date" class="form-control bg-black" name="dob" id="dob" value="<%= formData.dob.toLocaleDateString("en-CA") %>">
+                    </div>
+
+                    <% if(error && error.length > 0){ %>
+                            <p class="alert alert-danger"><%= error %></p>
+                    <% } %>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

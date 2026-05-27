@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>SignUp</title>
+</head>
+<body class="bg-dark">
+    <div class="container d-flex justify-content-center justify-content-center align-items-center mt-5">
+        <div class="card bg-black text-white col-md-6 p-5 rounded-4">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <div class="d-flex justify-content-center align-items-center">
+                    <i class="fa-brands fa-x-twitter x-logo fs-5 mb-4"></i>
+                </div>
+                <div class="d-flex align-items-center justify-content-center mb-3">
+                    <h3>What should we call you?</h3>
+                </div>
+                <form action="/api/auth/register" method="post">
+                    <div class="mb-2">
+                        <label for="username">Username : </label>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control bg-black" placeholder="Username" name="username" value="<%= formData.username %>">
+                    </div>
+                    <div class="mb-2">
+                        <label for="password">Password : </label>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" class="form-control bg-black" placeholder="Password" name="password" value="<%= formData.password %>">
+                    </div>
+                    <div class="mb-2">
+                        <label for="confirmPassword">Confirm password : </label>
+                    </div>
+                    <div class="mb-4">
+                        <input type="password" class="form-control bg-black" placeholder="Confirm Password" name="confirmPassword" value="<%= formData.confirmPassword %>">
+                    </div>
+
+                    <% if(error && error.length > 0){ %>
+                            <p class="alert alert-danger"><%= error %></p>
+                    <% } %> 
+
+                    <div class="mb-3">
+                        <input type="submit" class="form-control btn-secondary rounded-pill fs-5" value="SignUp">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/home.style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Comment</title>
+</head>
+<body>
+    <div class="container-fluid d-flex justify-content-center align-items-center flex-column">
+        <div class="card col col-md-6 rounded-4">
+            <div class="parentTweet card-body bg-black rounded-4"  id="<%= tweet.tweet_id %>">
+                <div id="tweetContent" class="mb-2">
+                    <span class="ms-2"><%= tweet.content %></span>
+                </div>
+                <div id="tweetImage">
+                    <img src="/<%= tweet.tweet_image_path %>" class="h-50 w-100 rounded-4" alt="">
+                </div>
+                <div class="d-flex justify-content-start gap-3">
+                    <div class="mt-2 ms-2">
+                        <p name="commentBtns" data-id="<%= tweet.tweet_id %>"><i class="fa-regular fa-comment"></i><p>    
+                    </div>
+                    <div class="mt-2 ms-2">
+                        <i class="fa-solid fa-retweet"></i>
+                    </div>  
+                    <div class="mt-2 ms-2 d-flex">
+                        <p name="likeBtns" data-id="${formData.tweet_id}" data-isLiked="${formData.is_liked == 0 ? 0 : 1}">
+                            <% if(tweet.is_liked){ %>
+                                <i class="fa-solid fa-heart" style="color: rgb(176, 20, 20);"></i>
+                            <% }else{ %>
+                                <i class="fa-regular fa-heart"></i>
+                            <% } %> 
+                        </p>
+                        <p><%= tweet.likes_count %></p>
+                    </div> 
+                </div>   
+            </div>
+        </div>
+        <div class="col col-md-6 mt-2">
+            <div class="modal-content bg-black rounded-4">
+                <div class="modal-header d-flex justify-content-between mt-2 me-4">
+                    <div>
+                        <button type="button" class="close btn btn-lg" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">
+                                &times;
+                            </span>
+                        </button>
+                    </div>
+                    <div>
+                        <form action="/api/tweet/createTweet" method="post" enctype="multipart/form-data">
+                            <input type="hidden" name="parentTweetId" value="<%= tweet.tweet_id %>">
+                            <input type="submit" class="form-control btn btn-primary" value="post">  
+                    </div>
+                </div>
+                <div class="modal-body ms-2">
+                    <div class="d-flex">
+                        <div class="tweetProfile me-3">
+                            <img src="/<%= tweet.profile_picture_path %>" alt="Profile pic">
+                        </div>
+                        <div class="w-100">
+                            <textarea name="tweetContent" id="tweetContent" cols="5" class=" form-control bg-black border-gray border-1"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-3 ms-2">
+                        <button type="button" id="cancel" class="btn btn-black d-none">X</button>
+                        <img src="" alt="tweetImage" id="preview" style="height: 30vh; width: 30vw;" class="rounded-4 d-none">
+                    </div>
+                    <div class="mt-4">
+                        <i class="fa-solid fa-earth-americas fs-6 text-primary"></i>
+                        <span class="fs-6 text-primary">Everyone can reply</span>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-start ms-2 mt-4 mb-2">
+                    <div class="d-flex justify-content-start">
+                        <div>
+                            <label for="tweetImage">
+                                <i class="fa-solid fa-image fs-5 text-primary"></i>
+                            </label>
+                            <input type="file" name="tweetImage" id="tweetImage">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    inputImage = document.getElementById("tweetImage");
+    preview = document.getElementById("preview");
+    cancel = document.getElementById("cancel");
+
+    inputImage.addEventListener("change", () => {
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+            preview.classList.remove("d-none");
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+            cancel.classList.remove('d-none');
+        }
+
+        reader.readAsDataURL(inputImage.files[0]);
+    });
+
+    cancel.addEventListener("click", () => {
+        inputImg.value = "";
+        preview.classList.add("d-none");
+        cancel.classList.add("d-none");
+    });
+
+</script>
+</body>
+</html>

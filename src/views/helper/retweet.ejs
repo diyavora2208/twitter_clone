@@ -1,0 +1,47 @@
+<div class="coverPic">
+    <img src="/<%= formData.coverPicPath || 'twitter_cover_picture.png'%>" alt="cover pic">
+</div>
+
+<div class="d-flex flex-row justify-content-between">
+    
+    <div class="profilePic ms-4">
+        <img src="/<%= formData.profilePicPath || 'twitter_profile_picture.jpeg'%>" alt="profile pic">
+    </div>
+
+    <div class="mt-4 me-4">
+        <!-- button trigger modal -->
+        <button type="button" class="btn btn-black btn-border border-light border-1" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+            Edit profile
+        </button>
+    </div>
+</div>
+
+<div class="mt-3 ms-4">
+    <h4 class="mb-0"><%= formData.fullName %></h4>
+    <p class="text-secondary mb-0"><%= formData.username %></p>
+    <p class="text-secondary"><i class="fa-regular fa-calendar-days text-secondary"></i> <%= formData.joinedAt.toLocaleDateString("en-CA", {year: 'numeric', month: 'long', day: 'numeric'}) %></p>
+    <span><%= formData.followerCount %> <span class="text-secondary">followers</span> <%=  formData.followingCount %> <span class="text-secondary">following</span></span>
+</div>
+
+<% if(error && error.length > 0){ %>
+    <span class="alert alert-danger mb-0"><%= error %></span>
+<% } %>
+
+<hr class="mb-0">
+
+<div class="d-flex justify-content-around fs-5">
+    <div class="mt-2">
+        <a href="/api/user/profile" class="text-white" style="text-decoration: none;">Posts</a>
+    </div>
+    <div class="mt-2">
+        <a href="/api/user/replies" class="text-white" style="text-decoration: none;">Replies</a>
+    </div>
+    <div class="mt-2">
+        <a href="/api/user/retweets" class="text-primary" style="text-decoration: none;">Retweets</a>
+    </div>
+</div>
+
+<hr class="mb-0">
+
+<%- include("../tweet/viewRetweet") %>
+<%- include("editProfile") %>

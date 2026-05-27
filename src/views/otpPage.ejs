@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Verification Page</title>
+</head>
+<body class="bg-dark">
+    <div class="container d-flex justify-content-center align-items-center align-items-center mt-5">
+        <div class="card bg-black text-white col-md-6 p-5 rounded-4">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                    <i class="fa-brands fa-x-twitter x-logo fs-5 mb-4"></i>
+                </div>
+                <div class="mb-3">
+                    <h2>We sent you a code</h2>
+                </div>
+                <form action="/api/otp/verifyOtp" method="post">
+                    <div class="mb-3">
+                        <span aria-describedby="otp" class="text-secondary">
+                            Check your email to get your confirmation code. If you need to request a new code, go back and reselect a confirmation.
+                        </span>
+                    </div>
+                    <input type="hidden" name="userId" id="userId" value="<%= id %>">
+                    <div class="mb-3 d-flex justify-content-center">
+                        <input class="m-2 text-center form-control rounded w-50" type="text" maxlength="1" inputmode="numeric" name="otp[][]" />
+                        <input class="m-2 text-center form-control rounded w-50" type="text" maxlength="1" inputmode="numeric" name="otp[][]"/>
+                        <input class="m-2 text-center form-control rounded w-50" type="text" maxlength="1" inputmode="numeric" name="otp[][]"/>
+                        <input class="m-2 text-center form-control rounded w-50" type="text" maxlength="1" inputmode="numeric" name="otp[][]"/>
+                    </div>
+                    <div class="d-flex justify-content-center mb-3">
+                        <span id="timer" class="text-white">Timer</span>
+                    </div>
+
+                    <div class="d-flex justify-content-center mb-4">
+                        <a id="regenerateOtp"></a>
+                    </div>
+                    
+                    <% if(error && error.length > 0){ %>
+                            <p class="alert alert-danger mb-4"><%= error %></p>
+                    <% } %>
+                    <% if(success && success.length > 0){ %>
+                            <p class="alert alert-success mb-4"><%= success %></p>
+                    <% } %>
+
+                    <div class="mb-4">
+                        <input type="submit" class="btn btn-light rounded-pill fs-5 w-100" value="Next">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        let timer = document.getElementById("timer");
+        let userId = document.getElementById("userId").value;
+        let regenerateOtp = document.getElementById("regenerateOtp");
+
+        const otpTimer = async() => {
+            const response = await fetch("/api/otp/getTime", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    userId: userId,
+                })
+            });
+
+            if(response.ok){
+                const data = await response.json();
+                console.log(data);
+
+                const otpTimer = setInterval(otpCountdown, 1000);
+
+                function otpCountdown(){
+                    const expiresAt = new Date(data.time).getTime();
+                    const current = Date.now();
+                    
+                    const timeLeft = Math.floor((expiresAt - current)/1000);
+
+                    if(timeLeft <= 0){
+                        console.log(timeLeft);
+                        timer.innerHTML = "00:00"
+                        regenerateOtp.innerHTML = "<u>Regenerate OTP</u>";
+                        clearInterval(otpTimer);
+                    }
+                    else{
+                        timer.innerHTML = new Date(expiresAt - current).toISOString().slice(14, 19);
+                    } 
+
+                }
+
+                regenerateOtp.addEventListener("click", async()=> {
+                    const response2 = await fetch(`/api/otp/generate/${data.userId}`);
+
+                    if(response2.ok){
+                        const data2 = await response2.json();
+                        location.href = `/api/otp/otpPage/${data.userId}`;
+                        window.open(`http://localhost:8080/api/user/gmailPage?otp=${data2.otp}`, "_blank");
+                    }
+                })
+            }
+        }
+        
+        otpTimer();
+    </script>
+</body>
+</html>

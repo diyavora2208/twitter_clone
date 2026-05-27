@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="tweet_container">
+        <% if(tweets && tweets.length > 0){ %>
+            <% tweets.forEach((tweet) => { %>
+                    <div class="card">
+                        <div class="card-header bg-black">
+                            <div class="d-flex justify-content-between gap-2">
+                                <div id="top" class="d-flex justify-content-start gap-2">
+                                    <div>
+                                        <p><%= tweet.fullName %></p>
+                                    </div>
+                                    <div>
+                                        <p class="text-secondary"><%= tweet.username %></p>
+                                    </div>
+                                    <div>
+                                        <p class="text-secondary"><%= locals.formatTimeAgo(tweet.createdAt, tweet.timezone) %></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <% if(userId == tweet.userId){ %>
+                                        <form method="post" action="/api/tweet/deleteTweet">
+                                            <input type="hidden" name="tweetId" value="<%=  tweet.tweetId %>">
+                                            <button style="background-color: black; border: none;" name="deleteBtn"><i class="fa-solid fa-trash"></i></button>
+                                        </form>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body bg-black"  name="parentTweet" id="<%= tweet.tweetId %>" data-id="<%= tweet.userId %>">
+                            <div id="tweetContent" class="mb-2">
+                                <span class="ms-2"><%= tweet.content %></span>
+                            </div>
+                            <div id="tweetImage">
+                                <img src="/<%= tweet.tweetImgPath %>" class="w-100 rounded-4" alt="">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-start gap-3">
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p name="commentBtns" data-id="<%= tweet.tweetId %>" id="<%= tweet.userId %>" data-isLiked="${formData.is_liked == 0 ? 0 : 1}"><i class="fa-regular fa-comment"></i><p>    
+                                    <p><%= tweet.commentCounts %></p>
+                                </div>
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p name="retweetBtns" data-id="<%= tweet.tweetId %>" data-isRetweeted="<%= tweet.isRetweeted == 0 ? 0 : 1 %>">
+                                        <% if(tweet.isRetweeted){ %>
+                                            <i class="fa-solid fa-retweet" style="color: rgb(56, 153, 43);"></i>
+                                        <% }else{ %>
+                                            <i class="fa-solid fa-retweet"></i>
+                                        <% } %>
+                                    </p>
+                                    <p><%= tweet.retweetCounts %></p>
+                                </div>  
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p name="likeBtns" data-id="<%= tweet.tweetId %>" data-isLiked="<%= tweet.isLiked == 0 ? 0 : 1 %>">
+                                        <% if(tweet.isLiked){ %>
+                                            <i class="fa-solid fa-heart" style="color: rgb(176, 20, 20);"></i>
+                                        <% }else{ %>
+                                            <i class="fa-regular fa-heart"></i>
+                                        <% } %> 
+                                    </p>
+                                    <p><%= tweet.likesCounts %></p>
+                                </div>
+                                <div class="mt-2 ms-2 d-flex">
+                                    <p id="<%= tweet.tweetId %>" data-id="<%= tweet.userId %>" name="shareBtn"><i class="fa-solid fa-link"></i></p>
+                                </div>
+                            </div>
+                        </div>   
+                    </div>
+            <% }) %>
+        <% } %>
+    </div>
+    <script src="/js/feed.js"></script>
+</body>
+</html>

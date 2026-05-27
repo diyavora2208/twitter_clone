@@ -1,0 +1,117 @@
+let likeBtns = document.getElementsByName("likeBtns");
+console.log(likeBtns.length);
+
+likeBtns.forEach(likeBtn => {
+    likeBtn.addEventListener("click", async(e) => {
+        e.stopPropagation();
+
+        const tweet_id = likeBtn.getAttribute("data-id");
+        console.log(tweet_id);
+        const isLiked = likeBtn.getAttribute("data-isLiked");
+        console.log(isLiked);
+        
+        if(isLiked == 0){
+            console.log(isLiked);
+            const response2 = await fetch("/api/like/likeTweet", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    tweetId: parseInt(tweet_id),
+                })
+            });
+
+            if(response2.ok){
+                likeBtn.innerHTML = `<i class="fa-solid fa-heart" style="color: rgb(176, 20, 20);"></i>`
+                const data = await response2.json();
+                console.log(data);
+                window.location.reload();
+            }
+        }
+        else if(isLiked == 1){
+            console.log(!isLiked);
+            const response3 = await fetch("/api/like/dislikeTweet", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    tweetId: parseInt(tweet_id),
+                })
+            });
+
+            if(response3.ok){
+                const data = await response3.json();
+                console.log(data);
+                window.location.reload();
+            }
+        }
+    })
+})
+
+let parentDivs = document.getElementsByName("parentTweet");
+parentDivs.forEach(parent => {
+    parent.addEventListener("click", async() => {
+
+        const tweetId = parent.id;
+        const otherUserId = parent.getAttribute("data-id");
+        window.location.href = `/api/tweet/otherUserChildTweetPage/${tweetId}/${otherUserId}`;
+    })
+})
+
+let commentBtns = document.getElementsByName("commentBtns");
+commentBtns.forEach(commentBtn => {
+    commentBtn.addEventListener("click", async(e) => {
+        e.stopPropagation();
+
+        const otherUserId = commentBtn.id;
+        const tweetId = commentBtn.getAttribute("data-id");
+        window.location.href = `/api/tweet/otherChildCommentPage/${tweetId}/${otherUserId}`;
+    })
+});
+
+let retweetBtns = document.getElementsByName("retweetBtns");
+retweetBtns.forEach(retweetBtn => {
+    retweetBtn.addEventListener("click", async(e) => {
+        const tweet_id = retweetBtn.getAttribute("data-id");
+        const isRetweeted = retweetBtn.getAttribute("data-isRetweeted");
+        console.log(tweet_id, isRetweeted);
+
+        if(isRetweeted == 0){
+            const response = await fetch("/api/retweet/createRetweet", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    tweetId: tweet_id,
+                })
+            })
+
+            if(response.ok){
+                retweetBtn.innerHTML = `<i class="fa-solid fa-retweet" style="color: rgb(56, 153, 43);"></i>`;
+                const data = await response.json();
+                console.log(data);
+                location.reload();
+            }
+        }
+        else if(isRetweeted == 1){
+            const response = await fetch("/api/retweet/removeRetweet", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    tweetId: parseInt(tweet_id),
+                })
+            });
+
+            if(response.ok){
+                const data = await response.json();
+                console.log(data);
+                window.location.reload();
+            }
+        }
+    })
+})
